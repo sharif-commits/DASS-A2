@@ -1,10 +1,16 @@
 # Integration
 
-This folder is the scaffold for the integration phase deliverables required by the assignment.
+This folder contains the Phase 2 StreetRace Manager deliverables.
+
+Included now:
+
+- `code/`
+- `tests/`
+- `report.md`
+- `VERIFY_MANUALLY.md`
+- `CALL_GRAPH_GUIDE.md`
 
 Still required before final submission:
 
-- `diagrams/`
-- `tests/`
-- `code/`
+- `diagrams/2.1_call_graph.jpeg`
 - `report.pdf`

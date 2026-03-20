@@ -42,6 +42,23 @@ cd whitebox\code
 python -m pylint moneypoly --disable=missing-docstring,invalid-name,line-too-long,too-many-instance-attributes,too-many-arguments,too-many-positional-arguments,mixed-line-endings
 ```
 
+## How To Run The Integration Code
+
+From inside `2024101035`:
+
+```powershell
+cd integration\code
+python main.py
+```
+
+## How To Run The Integration Tests
+
+From inside `2024101035`:
+
+```powershell
+python -m pytest integration\tests -q
+```
+
 ## Required Final Files Still To Be Added
 
 The assignment brief also requires these final report files:
