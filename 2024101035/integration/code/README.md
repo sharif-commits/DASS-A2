@@ -1,3 +1,9 @@
 # Integration Code
 
-Place the integration-phase implementation here so that the GitHub repo and final zip follow the assignment structure exactly.
+This folder contains the StreetRace Manager implementation for Phase 2.
+
+Run the system from inside this folder with:
+
+```powershell
+python main.py
+```
