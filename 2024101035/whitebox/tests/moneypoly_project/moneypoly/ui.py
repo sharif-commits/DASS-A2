@@ -1,4 +1,4 @@
-﻿def print_banner(title):
+def print_banner(title):
     """Print a decorated section header."""
     width = 52
     print("\n" + "=" * width)
@@ -66,7 +66,7 @@ def safe_int_input(prompt, default=0):
     """
     try:
         return int(input(prompt))
-    except:
+    except ValueError:
         return default
 
 
