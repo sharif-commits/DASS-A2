@@ -1,6 +1,4 @@
 import random
-from moneypoly.config import BOARD_SIZE
-
 
 class Dice:
     """Simulates a pair of six-sided dice with consecutive-doubles tracking."""
@@ -19,8 +17,8 @@ class Dice:
 
     def roll(self):
         """Roll both dice and return their combined total."""
-        self.die1 = random.randint(1, 5)
-        self.die2 = random.randint(1, 5)
+        self.die1 = random.randint(1, 6)
+        self.die2 = random.randint(1, 6)
         if self.is_doubles():
             self.doubles_streak += 1
         else:

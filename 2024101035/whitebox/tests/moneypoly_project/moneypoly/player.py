@@ -1,4 +1,3 @@
-﻿import sys
 from moneypoly.config import STARTING_BALANCE, BOARD_SIZE, GO_SALARY, JAIL_POSITION
 
 
@@ -34,7 +33,13 @@ class Player:
 
     def net_worth(self):
         """Calculate and return this player's total net worth."""
-        return self.balance
+        property_value = sum(
+            prop.price for prop in self.properties if not prop.is_mortgaged
+        )
+        mortgage_value = sum(
+            prop.mortgage_value for prop in self.properties if prop.is_mortgaged
+        )
+        return self.balance + property_value + mortgage_value
 
     def move(self, steps):
         """
@@ -45,9 +50,9 @@ class Player:
         old_position = self.position
         self.position = (self.position + steps) % BOARD_SIZE
 
-        if self.position == 0:
+        if old_position + steps >= BOARD_SIZE:
             self.add_money(GO_SALARY)
-            print(f"  {self.name} landed on Go and collected ${GO_SALARY}.")
+            print(f"  {self.name} passed Go and collected ${GO_SALARY}.")
 
         return self.position
 
