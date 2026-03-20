@@ -15,8 +15,18 @@ Inside it, confirm:
 ```text
 2024101035/
   whitebox/
+    code/
+    diagrams/
+    tests/
+    report.pdf
   integration/
+    diagrams/
+    tests/
+    code/
+    report.pdf
   blackbox/
+    tests/
+    report.pdf
   README.md
 ```
 
@@ -50,7 +60,7 @@ Expected:
 From the repo root:
 
 ```powershell
-cd 2024101035\whitebox\tests\moneypoly_project
+cd 2024101035\whitebox\code
 python -m pylint moneypoly --disable=missing-docstring,invalid-name,line-too-long,too-many-instance-attributes,too-many-arguments,too-many-positional-arguments,mixed-line-endings
 ```
 

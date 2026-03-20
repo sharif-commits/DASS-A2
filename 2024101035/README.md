@@ -16,12 +16,12 @@ This folder contains the assignment deliverables in the structure requested by t
 
 The white-box snapshot of the MoneyPoly source is in:
 
-`whitebox/tests/moneypoly_project`
+`whitebox/code`
 
 Run the program from inside `2024101035` with:
 
 ```powershell
-cd whitebox\tests\moneypoly_project
+cd whitebox\code
 python main.py
 ```
 
@@ -38,7 +38,7 @@ python -m pytest whitebox\tests -q
 From inside `2024101035`:
 
 ```powershell
-cd whitebox\tests\moneypoly_project
+cd whitebox\code
 python -m pylint moneypoly --disable=missing-docstring,invalid-name,line-too-long,too-many-instance-attributes,too-many-arguments,too-many-positional-arguments,mixed-line-endings
 ```
 
