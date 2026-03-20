@@ -43,7 +43,7 @@ python -m pytest whitebox\tests -q
 
 Expected:
 
-- all tests pass
+- `68 passed`
 
 ## 4. Run Pylint
 
