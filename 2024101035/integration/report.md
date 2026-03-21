@@ -93,8 +93,8 @@ The integration test suite was written using `pytest` and focused on how modules
 
 Final verification:
 
-- `pytest`: `11 passed`
-- application coverage: `88%`
+- `pytest`: `22 passed`
+- application coverage: `100%`
 
 ### Test Case 1: Register a driver and enter a race
 
@@ -392,6 +392,275 @@ Errors found:
 
 - none in the final implementation
 
+### Test Case 12: Registration and crew validation rules
+
+Scenario:
+
+- registration is attempted with an empty name
+- role assignment is attempted with an invalid role and invalid skill
+- skill update is tested with both valid and invalid values
+
+Modules involved:
+
+- Registration
+- Crew Management
+
+Expected result:
+
+- invalid registration and invalid role or skill values are rejected
+- valid skill updates are accepted
+
+Actual result:
+
+- the system enforces all registration and crew-validation rules correctly
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 13: Inventory validation and cash rules
+
+Scenario:
+
+- invalid cars, missing cars, negative cash operations, and insufficient cash deductions are tested
+
+Modules involved:
+
+- Inventory
+
+Expected result:
+
+- invalid inventory operations are rejected with validation errors
+- valid cash deduction succeeds
+
+Actual result:
+
+- inventory validation and cash handling work correctly
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 14: Inventory supply validation rules
+
+Scenario:
+
+- negative spare-part and tool operations are tested
+- valid resource use is tested
+- insufficient resource usage is tested
+
+Modules involved:
+
+- Inventory
+- Maintenance
+
+Expected result:
+
+- invalid and insufficient resource operations are rejected
+- valid resource use updates inventory correctly
+
+Actual result:
+
+- supply validation and usage rules behave correctly
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 15: Race creation and lookup validation
+
+Scenario:
+
+- a race is created with invalid driver skill and invalid prize values
+- race lookup is attempted for a missing race
+
+Modules involved:
+
+- Race Management
+
+Expected result:
+
+- invalid race definitions and missing race lookups are rejected
+
+Actual result:
+
+- all race-creation and lookup validation rules work correctly
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 16: Race state validation before start and close
+
+Scenario:
+
+- a race is started before entry
+- a race is closed before reaching the in-progress state
+
+Modules involved:
+
+- Race Management
+- Inventory
+
+Expected result:
+
+- both invalid race-state transitions are rejected
+
+Actual result:
+
+- the race module enforces valid state transitions correctly
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 17: Car readiness and in-use validation for race entry
+
+Scenario:
+
+- a damaged car is used for race entry
+- an already in-use car is used for race entry
+
+Modules involved:
+
+- Inventory
+- Race Management
+
+Expected result:
+
+- race entry is rejected in both cases
+
+Actual result:
+
+- the system blocks race entry when the car is not actually available
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 18: Results validation for invalid race states
+
+Scenario:
+
+- result recording is attempted before race completion
+- result recording is attempted without a driver
+
+Modules involved:
+
+- Results
+- Inventory
+
+Expected result:
+
+- invalid results are rejected
+
+Actual result:
+
+- the results module validates race state and driver assignment correctly
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 19: Mission creation and lookup validation
+
+Scenario:
+
+- a mission is created with no required roles
+- a mission is created with a negative reward
+- mission lookup is attempted for a missing mission
+
+Modules involved:
+
+- Mission Planning
+- Availability
+- Inventory
+
+Expected result:
+
+- all invalid mission definitions and missing-mission lookups are rejected
+
+Actual result:
+
+- mission validation and lookup rules work correctly
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 20: Mission state validation
+
+Scenario:
+
+- a mission is completed before it starts
+- a mission is started twice
+
+Modules involved:
+
+- Mission Planning
+- Availability
+
+Expected result:
+
+- invalid mission-state transitions are rejected
+
+Actual result:
+
+- mission state handling is enforced correctly
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 21: Availability rollback on failed reservation
+
+Scenario:
+
+- role reservation is attempted for multiple roles when only one is available
+
+Modules involved:
+
+- Registration
+- Crew Management
+- Availability
+
+Expected result:
+
+- reservation fails
+- any partially reserved crew member is released again
+
+Actual result:
+
+- the system correctly rolls back partial reservation state
+
+Errors found:
+
+- none in the final implementation
+
+### Test Case 22: Repair on a ready car
+
+Scenario:
+
+- repair is attempted on a car that is not damaged
+
+Modules involved:
+
+- Inventory
+- Availability
+- Maintenance
+
+Expected result:
+
+- repair is skipped and returns false
+
+Actual result:
+
+- the car remains ready and the repair request is safely rejected
+
+Errors found:
+
+- none in the final implementation
+
 ## Why These Tests Are Needed
 
 These tests were chosen because they validate the important integration paths shown in the call graph:
@@ -404,12 +673,14 @@ These tests were chosen because they validate the important integration paths sh
 
 In simple terms, the tests prove that the modules behave correctly when combined into one working system.
 
+The final test suite also validates module-level edge contracts that directly affect integration reliability, such as invalid race states, invalid mission states, resource shortages, and partial-reservation rollback.
+
 ## Final Verification
 
 The final integration phase was verified with:
 
-- `pytest`: `11 passed`
-- application coverage: `88%`
+- `pytest`: `22 passed`
+- application coverage: `100%`
 
 ## Conclusion
 

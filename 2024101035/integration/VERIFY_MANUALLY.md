@@ -51,7 +51,7 @@ python -m pytest integration\tests -q
 
 Expected:
 
-- `11 passed`
+- `22 passed`
 
 ## 5. Optional Coverage Check
 
@@ -64,7 +64,7 @@ python -m pytest integration\tests -q --cov=integration/code/streetrace_manager
 
 Expected:
 
-- application coverage close to `88%`
+- application coverage `100%`
 
 ## 6. Check Report
 
