@@ -1,8 +1,13 @@
 # Blackbox
 
-This folder is the scaffold for the black-box phase deliverables required by the assignment.
+This folder contains the Phase 3 QuickCart black-box API deliverables.
+
+Included now:
+
+- `tests/`
+- `report.md`
+- `VERIFY_MANUALLY.md`
 
 Still required before final submission:
 
-- `tests/`
 - `report.pdf`

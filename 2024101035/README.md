@@ -59,6 +59,17 @@ From inside `2024101035`:
 python -m pytest integration\tests -q
 ```
 
+## How To Run The Black-Box API Tests
+
+From the repo root:
+
+```powershell
+docker load -i quickcart_image_x86.tar
+docker run -d --rm --name quickcart_phase3 -p 8080:8080 quickcart
+cd 2024101035
+python -m pytest blackbox\tests -q -rXx
+```
+
 ## Required Final Files Still To Be Added
 
 The assignment brief also requires these final report files:
