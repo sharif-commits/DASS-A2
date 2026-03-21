@@ -29,7 +29,7 @@ The call graph was prepared for the final StreetRace Manager implementation.
 
 Attached call graph:
 
-![Call Graph](diagrams/2.1_call_graph.jpeg)
+https://drive.google.com/file/d/1NfqK3hpzSYwMYFRn4EzpTTxLqwlSQ0Sv/view
 
 The graph shows:
 
